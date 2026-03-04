@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="comparador.css" />
+    <title>Comparar Maestrías</title>
+  </head>
+
+  <body>
+    <div class="zona-volver">
+      <button id="btn-volver" class="boton-volver">← Volver al buscador</button>
+    </div>
+
+    <div class="contenedor-checklist">
+      <!-- La barra SIEMPRE debe ir primera -->
+      <div class="barra-superior">
+        <div class="acciones-listado">
+          <span id="contador-seleccion" class="seleccion-info"
+            >0 seleccionados</span
+          >
+          <div class="acciones-derecha">
+            <button id="btn-limpiar" class="boton-limpiar">Limpiar</button>
+            <button id="btn-comparar" class="boton-comparar">Comparar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔥 ANCLA PRINCIPAL DEL CHECKLIST -->
+      <div id="lista-programas" class="lista-programas"></div>
+
+     <!-- 🔥 MENSAJE EDITORIAL (fuera del bloque de comparación) -->
+<p id="mensaje-comparador" class="oculto"></p>
+
+<!-- 🔥 BLOQUE DONDE APARECE LA TABLA -->
+<div id="bloque-comparacion" class="oculto">
+  <div id="tabla-comparativa"></div>
+</div>
+
+      <div id="flotante-comparacion" class="flotante-oculto">
+        <div id="flotante-header">
+          <div id="flotante-acciones">
+            <button id="btn-copiar">Copiar</button>
+            <button id="btn-descargar">Descargar</button>
+                    </div>
+          <button id="flotante-cerrar">X</button>
+        </div>
+
+   
+      <div id="flotante-contenido"></div>
+    </div>
+
+    <!-- JS -->
+    <script src="comparador-maestrias.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles4.css" />
+    <title>Oferta de Posgrado en Psicología</title>
+  </head>
+
+  <body>
+    <!-- WRAPPER PRINCIPAL -->
+    <div class="catalogo-wrapper">
+      <!-- ⭐ HEADER EDITORIAL ⭐ -->
+   <header class="header-editorial">
+  <h1>Oferta de Posgrado en Psicología</h1>
+ <!-- <p>Buscá programas por área, modalidad, institución o palabra clave.</p>-->
+</header>
+
+<!-- RECUADRO EDITORIAL ARRIBA DE TODO -->
+<div class="recuadro-contexto">
+  <h3>Acerca del proyecto</h3>
+ Este sitio concentra información sobre programas de posgrado en Psicología
+ y sobre propuestas especialmente relevantes para quienes trabajan en la disciplina.
+ La idea es ayudar a orientarse dentro de una oferta que hoy aparece muy dispersa y 
+ difícil de recorrer, con datos publicados de maneras distintas según cada institución. 
+ Este proyecto busca reunir esa información, darle un orden claro y ofrecer un espacio
+ de consulta más accesible y amable.
+
+          </p>
+          <p>
+            La navegación se organiza en esta etapa en dos páginas: una para explorar
+            la información de cada programa y otra para comparar entre sí aquellos que comparten 
+            área y orientación, de modo de visualizar con claridad sus diferencias y particularidades.
+          </p>
+          <p>
+            Esta es una versión piloto con una selección inicial de universidades y maestrías,
+            que se irá ampliando progresivamente. En esta fase estamos evaluando la claridad del recorrido, 
+            la experiencia de navegación y qué aspectos conviene mejorar o ajustar.
+          </p>
+        </aside>
+
+</div>
+
+
+<div class="divisor-editorial"></div>
+
+<!-- BUSCADOR + COMPARADOR 
+<div class="contenedor-general">
+  ... buscador ...
+  ... comparador ...
+</div>-->
+
+
+        <!-- COLUMNA DERECHA: BUSCADOR REAL -->
+        <div class="layout-buscador">
+          <div class="buscador-amplio">
+            <!-- Input libre -->
+            <div class="input-palabras">
+              <input
+                id="input-palabras"
+                type="text"
+                placeholder="Buscar por palabras clave (clínica, psicoanálisis, infancia...)"
+              />
+            </div>
+
+            <!-- Leyenda -->
+            <p id="leyenda-buscador" class="leyenda-buscador">
+              Elegí uno o más filtros y hacé clic en Buscar.
+            </p>
+
+            <!-- Selects -->
+            <div class="buscador">
+              <label for="select-institucion">Institución</label>
+              <select id="select-institucion"></select>
+
+              <label for="select-area">Área disciplinar</label>
+              <select id="select-area"></select>
+
+              <label for="select-orientacion">Orientación / enfoque</label>
+              <select id="select-orientacion"></select>
+
+              <label for="select-modalidad">Modalidad</label>
+              <select id="select-modalidad"></select>
+
+              <label for="select-tipo-de-programa">Tipo de Programa</label>
+              <select id="select-tipo-de-programa"></select>
+            </div>
+
+            <!-- Botones -->
+            <div class="acciones-buscador">
+              <button id="btn-buscar">Buscar</button>
+              <button id="btn-limpiar">Limpiar filtros</button>
+            </div>
+          </div>
+
+          <!-- CONTENEDOR LATERAL (columna derecha) -->
+          <aside class="contenedor-lateral">
+            <div class="bloque-herramientas">
+              <span class="titulo-herramientas">Comparar</span>
+
+              <div class="menu-comparador">
+                <div class="menu-lista">
+                  <a href="comparar-maestrias.html">Maestrías</a>
+                  <a href="comparar-especializaciones.html"
+                    >Especializaciones</a
+                  >
+                  <a href="comparar-doctorados.html">Doctorados</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!--AGREGO CONTENDOR PARA SACAR FS DE FICHITA-->
+      <div id="ficha-detalle"></div>
+
+      <!-- Resultados -->
+      <div id="resultados-programas" class="buscador-amplio__results">
+        <p>Elegí uno o más filtros y hacé clic en Buscar.</p>
+      </div>
+
+      <!-- RESULTADOS GENERALES (si los usás) -->
+      <div id="resultados"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="main.js"></script>
+
+    <footer class="footer-legal">
+      <div class="footer-disclaimer">
+        <p>
+          Este sitio organiza y presenta información pública proveniente de
+          fuentes oficiales de universidades argentinas. No representa ni
+          sustituye a ninguna institución educativa.
+        </p>
+        <p>
+          Los datos pueden estar sujetos a cambios por parte de cada
+          universidad. Se recomienda verificar siempre la información en los
+          sitios oficiales.
+        </p>
+      </div>
+
+      <div class="footer-nav">
+        <a href="index.html">Inicio</a> |
+        <a href="terminos.html">Términos y Condiciones</a>
+        <a href="privacidad.html">Política de Privacidad</a>
+        <a href="sobre.html">Sobre este sitio</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast">Email copiado al portapapeles</div>
+  </body>
+</html>

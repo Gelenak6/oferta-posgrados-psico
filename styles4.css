@@ -1,0 +1,1076 @@
+/* ===========================
+   BASE
+=========================== */
+body {
+  background: #135392;
+  font-family: "Inter", "Roboto", "Arial", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* RESULTADOS */
+#resultados,
+#tablaProgramas {
+  width: 100%;
+}
+
+/* Contenedor editorial para fichitas y FS (Programs-container)*/
+.programs-container,
+.program-item {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/*OCULTA BORDE INFERIOR FICHITA*/
+#resultados > div.program-item.ocultar-fichita {
+  border-bottom-color: #135392 !important;
+}
+
+#resultados-programas {
+  display: flex;
+  flex-direction: column; /* esto mueve Cant de programas publicados en Fichita*/
+}
+
+#resultados-programas {
+  grid-column: 1 / -1;
+}
+
+/* ===========================
+   FICHITA (TARJETA PRIMARIA)
+=========================== */
+.program-item {
+  width: 100%;
+  padding: 30px 16px;
+  padding-right: 90px;
+  background: transparent;
+  border-bottom: 2px solid #f7e8fe;
+  border-radius: 4px;
+  position: relative;
+  box-sizing: border-box;
+  padding-bottom: 0;
+}
+
+.program-item .item {
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* BOTÓN */
+.btnFichaSecundaria {
+  position: absolute;
+  right: 16px;
+  top: 70%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  font-weight: 600;
+  color: #f7e8fe;
+  background: #003366;
+
+  border: 1px solid #f7e8fe;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btnFichaSecundaria:hover {
+  background: rgba(247, 232, 254, 0.1);
+}
+
+.ficha-secundaria.fade-out {
+  opacity: 0;
+}
+
+.encabezado-der {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.sello-universidad {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bloque-inicio {
+  border: 1.5px solid blue;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 700px) {
+  .ficha-cuerpo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CONTENEDOR DE AREA Y ORIENTACION (.item) */
+.item {
+  margin-bottom: 10px;
+  width: auto; /* Evitar que los items internos bloqueen el ancho */
+  min-width: 0; /* Evitar que los items internos bloqueen el ancho */
+  column-gap: 12px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 700px) {
+  .ficha-secundaria {
+    padding: 20px;
+  }
+
+  .item {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CONTENEDOR GENERAL*/
+.ficha-secundaria {
+  /*width: 100%;
+  max-width: 900px; 
+  margin: 0 auto;*/
+  padding: 24px 32px;
+  background: #ffffff; /* fondo blanco */
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.sello-universidad {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* BLOQUES */ /* TARJETITAS , comentar este bloque sólo parece que modifica linea 250*/
+.bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #ffffff;
+  border: 1px solid #d4d8e8; /* gris azulado suave */
+  border-top: 3px solid #6a5acd; /* lavanda */
+  border-radius: 4px;
+  padding: 8px 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* micro-sombra */
+  min-width: 0; /* ← clave para que no se ensanche */
+  flex: 1 1 auto;
+  font-size: 14px;
+  line-height: 1.25;
+  margin-bottom: 1px;
+}
+
+/* BLOQUE INSCRIPCIÓN */
+.bloque-inscripcion {
+  background: #fff7e6;
+  border: 1px solid #ffcc80;
+}
+
+.bloque-inscripcion::before {
+  content: "📝 Inscripción";
+  font-weight: 700;
+  color: #cc6600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.valor {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* FUNDAMENTACIÓN * /
+.fundamentacion {
+  line-height: 1.55;
+  text-align: justify;
+  width: 100%;
+  background: #f8f4ff; /* si querés mantener el lavanda suave * /
+  padding: 10px;
+  border-radius: 4px;
+  max-width: 800px; /* ajustable * /
+  margin: 0 auto; /* centra el bloque * /
+  margin-bottom: 25px; /* ← sube la fundamentación y deja lugar para Datos actualizados * /
+  /*font-size: 0.9rem;* /
+  font-weight: 400;
+  color: #333;
+  margin-top: 32px; /* separa del bloque anterior * /
+  padding-top: 12px; /* aire interno * /
+  border-top: 1px solid #e0e0e0; /* opcional, queda muy editorial * /
+}*/
+
+.datos-actualizados::before {
+  content: "📅";
+}
+
+/* ============================================================
+   AGRANDAR LA FS Y SUS COLUMNAS (sin cambiar el diseño)
+============================================================ */
+
+.ficha-secundaria {
+  margin: 0 auto;
+}
+
+/* 2) Agrandar las columnas internas 
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(460px, 1fr) minmax(460px, 1fr);
+  gap: 32px;
+}*/
+
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/*.col-der {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* fundamentación arriba + datos abajo * /
+  height: 100%; /* se estira hasta la altura de la izq * /
+}*/
+
+/*Evitar que los bloques internos se estiren */
+.bloque {
+  width: auto;
+  /*min-width: 0;*/
+}
+
+/* LABELS EDITORIALES */
+.label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.encabezado h1,
+.encabezado h2 {
+  margin: 0;
+  padding-left: 8px; /* separa del margen izquierdo */
+  line-height: 1.15;
+  background-color: #0f4678;
+}
+.boton-cerrar {
+  display: block;
+  width: 100%; /* mismo ancho que la fundamentación */
+  max-width: 800px; /* si tu fundamentación usa 800px */
+  margin: 16px auto 0; /* centrado, con aire arriba */
+
+  background: #135392; /* azul que pediste */
+  color: #c7d8ff; /* lila lavanda */
+  font-weight: 700; /* bold */
+  text-align: center;
+
+  padding: 10px 0; /* altura del botón */
+  border: none;
+  border-radius: 3px; /* tu radius */
+  cursor: pointer;
+}
+.cerrarFicha {
+  display: block;
+  width: 100%;
+  max-width: 800px; /* ajustalo si tu fundamentación usa otro ancho */
+  margin: 16px auto 0;
+
+  background: #135392; /* azul */
+  color: #00e1ff;
+  font-weight: 700; /* bold */
+  text-align: center;
+
+  padding: 10px 0;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* HOVER */
+.cerrarFicha:hover {
+  background: #0f4678; /* un toque más oscuro, elegante */
+  color: #d6c7f3; /* lila un poquito más claro */
+}
+
+.datosActualizados .label {
+  font-weight: 600;
+}
+.datosActualizados .valor {
+  font-weight: 400;
+}
+.datos-actualizados {
+  color: #004999;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.5rem; /* más chico y editorial */
+  font-weight: 600;
+  padding-left: 8px; /* mismo aire que el título */
+  margin-bottom: 12px;
+  margin-top: 18px; /* pegado a la fundamentación */
+  align-self: center;
+  justify-self: center; /* centra horizontalmente dentro de la celda del grid */
+  text-align: center; /* centra el contenido interno */
+  width: 100%; /* asegura que ocupe toda la celda */
+}
+
+/* 2) Ícono editorial */
+.datos-actualizados::before {
+  content: "📅 ";
+  margin-left: 300px;
+}
+
+.encabezado {
+  background: #0f4678 !important; /* mismo color que el botón cerrar */
+  color: #ffffff; /* texto blanco para contraste */
+  padding: 8px 12px; /* altura compacta */
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* --- FICHITA: */
+.program-item .label {
+  color: #c7d8ff !important;
+}
+
+.program-item .valor {
+  color: #c7d8ff !important;
+}
+
+/* --- FICHA SECUNDARIA: restaurar colores originales --- */
+.ficha-secundaria .label {
+  color: #6a5acd !important; /* lavanda institucional */
+}
+
+.ficha-secundaria .valor {
+  color: #003366 !important; /* azul institucional */
+}
+*#resultados
+  > div.program-item.ocultar-fichita
+  .ficha-secundaria.ficha-cohorte {
+  width: 50% !important;
+  max-width: 50% !important;
+  margin-left: 280px; /* empuja hacia la derecha */
+}
+/* ============================
+   HEADER EDITORIAL
+   ============================ */
+.header-editorial {
+  max-width: 720px;
+  margin: 4px auto 0 auto;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.header-editorial h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #f7e8fe;
+}
+
+.header-editorial p {
+  font-size: 1.15rem;
+  color: #f7e8fe;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ============================
+   LAYOUT GENERAL
+   ============================ */
+.catalogo-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 24px;
+  box-sizing: border-box;
+  max-width: 900px; /*si lo agrando modifica el contenedor de cant de programas*/
+  margin: 0 auto;
+}
+
+.header-editorial {
+  margin-top: 40px;
+  margin-bottom: 0;
+}
+
+#buscador-amplio {
+  margin-top: 20px;
+}
+
+/* CONTENEDOR GENERAL */
+.buscador-amplio {
+  background: #f7f9fc;
+  border: 1px solid #e1e6ef;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 0;
+  max-width: 900px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #7d7f81;
+}
+
+/* Contenedor general del buscador: más compacto * /
+.buscador-amplio {
+  max-width: 760px; /* antes seguro era más ancho * /
+  margin: 0 auto;
+  padding: 16px 20px;
+}*/
+
+/* INPUT LIBRE (100%) */
+.buscador-amplio .input-palabras {
+  grid-column: 1 / 3;
+}
+
+.buscador-amplio input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5dce7;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 0.9rem;
+  color: #0f2f57;
+  box-sizing: border-box;
+}
+
+.buscador-amplio input[type="text"]:focus {
+  border-color: #0f2f57;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(15, 47, 87, 0.15);
+}
+
+/* SELECTS */
+.buscador-amplio select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5dce7;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 1rem;
+  color: #0f2f57;
+  box-sizing: border-box;
+  appearance: none;
+
+  /* Flechita editorial */
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230f2f57' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.buscador-amplio select:focus {
+  border-color: #0f2f57;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(15, 47, 87, 0.15);
+}
+
+/* BOTÓN LIMPIAR */
+.buscador-amplio .limpiar-filtros {
+  padding: 12px 14px;
+  background: #0f2f57;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .buscador-amplio {
+    grid-template-columns: 1fr;
+  }
+
+  .buscador-amplio .input-palabras {
+    grid-column: 1 / 2;
+  }
+
+  /* Input libre más compacto */
+  .input-palabras input {
+    font-size: 10px;
+    padding: 8px 10px;
+    height: 36px;
+  }
+}
+.email-copiable {
+  color: #0056b3; /* azul link */
+  text-decoration: underline;
+  cursor: pointer; /* mano al pasar */
+}
+
+.email-copiable:hover {
+  opacity: 0.8; /* efecto hover */
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+.toast-bloque5 {
+  background: #333 !important;
+  color: #fff !important;
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+}
+
+.ocultar-fichita {
+  border-bottom-color: #135392 !important; /* o #fff según el fondo */
+}
+.aviso-completitud {
+  display: inline-block;
+  max-width: 150px;
+  background: #003366;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+  font-weight: 500;
+  text-align: right;
+  margin-left: 80px;
+}
+
+.footer-legal {
+  margin-top: 50px;
+  padding: 30px 0;
+  font-size: 0.7rem;
+  opacity: 0.8;
+  text-align: center;
+  line-height: 1.5;
+  border-top: 1px solid #ddd;
+}
+
+.footer-legal p {
+  margin: 6px 0;
+}
+
+.footer-nav {
+  margin-top: 12px;
+}
+
+.footer-nav a {
+  margin: 0 10px;
+  text-decoration: underline;
+  color: inherit;
+  font-weight: 500;
+}
+/* --- ESTILOS PARA PÁGINAS LEGALES --- */
+
+main.pagina-legal {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 0 20px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+main.pagina-legal h2 {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #c7d8ff;
+}
+
+main.pagina-legal p {
+  margin-bottom: 18px;
+  color: #fdebeb;
+}
+
+/* Opcional: separador suave arriba */
+.pagina-legal {
+  border-top: 1px solid #eee;
+  padding-top: 40px;
+}
+/* Jerarquía tipográfica para páginas legales */
+
+main.pagina-legal h2,
+main.pagina-legal h3 {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  color: #c7d8ff;
+}
+
+/* Tamaños específicos */
+
+main.pagina-legal h2 {
+  font-size: 1.3rem;
+}
+
+main.pagina-legal h3 {
+  font-size: 1rem;
+}
+#ficha-detalle {
+  width: 290%;
+  max-width: 900px;
+
+  padding: 20px 16px;
+  margin-left: -35px;
+  margin-right: auto;
+}
+
+/* Compactar bloques de la Ficha Secundaria */
+
+.ficha-titulo {
+  font-size: 16px;
+  color: #00e1ff;
+}
+/* ===========================
+   CONTENEDOR DE LA FS
+=========================== */
+
+.ficha-container {
+  width: 100%;
+  max-width: 800px; /* ancho editorial */
+  margin: 16px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   FICHA SECUNDARIA — CAJA (CORRECTO)
+=========================== */
+
+.ficha-secundaria {
+  padding: 24px 32px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+/* ===========================
+   ENCABEZADO FS (CORRECTO)
+=========================== */
+
+.encabezado {
+  background: #0f4678;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.encabezado-izq .programa-nombre {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  color: #c7d8ff;
+}
+
+.sello-universidad {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+/* ===========================
+   BLOQUES HORIZONTALES (CORRECTO)
+=========================== */
+
+/*.bloques-horizontal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}*/
+
+.item {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 4px; /* este valor baja la altura */
+}
+@media (max-width: 700px) {
+  .bloques-horizontal {
+    grid-template-columns: 1fr;
+  }
+}
+/* GRILLA MADRE: 2 ARRIBA + 3 ABAJO * /
+.bloques-horizontal {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas base * /
+  gap: 16px;
+}*/
+
+.bloques-horizontal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* PRIMERA FILA: SOLO 2 BLOQUES 
+.bloques-horizontal .bloque:nth-child(1),
+.bloques-horizontal .bloque:nth-child(2) {
+  grid-column: span 1;
+  grid-row: 1;
+}*/
+
+/* SEGUNDA FILA: 3 BLOQUES 
+.bloques-horizontal .bloque:nth-child(3),
+.bloques-horizontal .bloque:nth-child(4),
+.bloques-horizontal .bloque:nth-child(5) {
+  grid-column: span 1;
+  grid-row: 2;
+}*/
+
+/* RESPONSIVE (opcional pero recomendado) */
+@media (max-width: 700px) {
+  .bloques-horizontal {
+    grid-template-columns: 1fr;
+  }
+}
+/*.bloques-horizontal .bloque:nth-child(1),
+.bloques-horizontal .bloque:nth-child(2) {
+  grid-column: span 2;
+}*/
+/*.bloques-horizontal .bloque:nth-child(1) .item {
+  grid-template-columns: 150px 1fr;
+}*/
+.label,
+.valor {
+  font-size: 13px;
+}
+
+/*.bloques-horizontal .bloque:nth-child(2) {
+  width: 369px;
+}*/
+
+/* Fila inferior asimétrica */
+/*.bloques-horizontal .bloque:nth-child(3) {
+  grid-column: span 1; /* segundo más chico * /
+}*/
+
+/*.bloques-horizontal .bloque:nth-child(4) {
+  min-width: max-content; /* se ajusta al contenido real * /
+}*/
+
+/*.bloques-horizontal .bloque:nth-child(5) {
+  width: 369px;
+}*/
+
+/* Ensanchar la columna del valor en el bloque 3 */
+/*.bloques-horizontal .bloque:nth-child(3) .item {
+  grid-template-columns: 90px 1fr; /* antes 110px * /
+}*/
+/* Ensanchar el contenedor del bloque 3 sin romper la grilla */
+/*.bloques-horizontal .bloque:nth-child(3) {
+  min-width: max-content; /* se ajusta al contenido real * /
+}*/
+
+.toast {
+  position: absolute;
+  background: #4a3aff;
+  color: white;
+  padding: 4px 8px; /* antes 4px 10px → más chico */
+  border-radius: 4px; /* más compacto */
+  font-size: 16px;
+  line-height: 1.3; /* más compacto */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 9999;
+  white-space: nowrap;
+  margin-bottom: 185px;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+.bloque5-copiable {
+  color: #0066cc !important;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fundamentacion {
+  margin-top: 28px;
+}
+
+.fundamentacion h3 {
+  font-size: 14px !important; /* título más chico */
+  font-weight: 600 !important;
+  margin-bottom: 6px;
+}
+
+.fundamentacion {
+  font-size: 14px !important; /* achica la letra */
+  line-height: 1.45 !important; /* interlineado */
+  text-align: justify !important; /* justificado */
+  color: #333;
+}
+
+.acciones-buscador {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.acciones-buscador button {
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  background: #eaeaea;
+  color: #333;
+}
+
+/* Botones más pequeños
+.acciones-buscador button {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 5px;
+} */
+
+#btn-buscar {
+  background: #4a4a4a;
+  color: white;
+  border-color: #4a4a4a;
+}
+
+#btn-buscar:hover {
+  background: #333;
+  border-color: #333;
+}
+
+#btn-limpiar:hover {
+  background: #dcdcdc;
+}
+
+.leyenda-buscador {
+  margin-top: 6px;
+  margin-left: 5px;
+  font-size: 13px;
+}
+
+.buscador select {
+  font-size: 13px;
+  padding: 6px 8px;
+  height: 34px; /* antes seguro estaba en 40px o más */
+  border-radius: 4px;
+}
+/*.bloque {
+  border: 2px solid red !important;
+}*/
+.bloques-arriba,
+.bloques-abajo {
+  display: grid;
+  gap: 16px;
+}
+
+.bloques-arriba {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.bloques-abajo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.bloques-abajo {
+  margin-top: 20px; /* podés subirlo a 24 o 32 si querés más aire */
+}
+.bloque-inicio {
+  min-width: 180px;
+}
+.bloque-contacto {
+  min-width: 140px; /* o 360 si querés más margen */
+}
+.bloque-contacto .valor {
+  max-width: 180px; /* achica SOLO la columna del mail */
+  display: inline-block;
+  overflow-wrap: anywhere; /* permite que el mail se parta */
+}
+.bloque-contacto .email-copiable {
+  max-width: 230px; /* este valor debe coincidir con el ancho visual del bloque 2 */
+  display: inline-block;
+}
+.fichita {
+  position: relative;
+}
+
+.fichita-sello {
+  position: absolute;
+  top: 28px;
+  right: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  background: #f3f3f3;
+  padding: 4px 8px;
+  border-radius: 4px;
+  max-width: 220px;
+  text-align: right;
+  line-height: 1.2;
+}
+.layout-buscador {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(600px, 1fr) 280px;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+.contenedor-lateral {
+  background: #f7f9fc; /* igual que el buscador */
+  border: 1px solid #e1e6ef; /* igual */
+  border-radius: 12px; /* igual */
+  padding: 24px; /* igual */
+  box-sizing: border-box; /* igual */
+  color: #7d7f81; /* igual */
+  font-family: Arial, Helvetica, sans-serif; /* igual */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%; /* para igualar altura con el buscador */
+}
+
+.contenedor-lateral {
+  height: 100%; /* se estira para igualar al buscador */
+}
+
+.titulo-herramientas {
+  display: block;
+  background: #4a4a4a; /* igual que #btn-buscar */
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 20px; /* separa Herramientas de Comparar */
+}
+
+.menu-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-lista a {
+  color: #4a4c4d;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 6px 0;
+}
+/*.contenedor-general {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* así estaba originalmente * /
+  gap: 40px;
+  margin-top: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}*/
+
+/*.recuadro-contexto {
+  width: 280px;
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  padding: 18px;
+  border-radius: 6px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #333;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}*/
+
+/*.recuadro-contexto h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+}*/
+
+/*.contenedor-buscador {
+  flex: 0 1 auto;
+}*/
+/*.recuadro-contexto {
+  width: 280px;
+  background: #f9f9f9;
+  border: 1px solid #e5e5e5;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #333;
+  box-sizing: border-box;
+}*/
+/*.recuadro-contexto {
+  width: 400px;
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  padding: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}*/
+
+/*.recuadro-contexto h3 {
+  background: #f0f0f0;
+  margin: 0;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #e0e0e0;
+}*/
+
+/*.recuadro-contexto p {
+  padding: 12px 18px;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+}*/
+
+.recuadro-contexto {
+  max-width: 1300px;
+  margin: -10px auto 5px auto;
+  background: transparent;
+  padding: 24px 20px;
+  border-radius: 6px;
+  text-align: justify;
+  color: #00e1ff;
+  margin-top: -10px; /* compensa el gap */
+  box-sizing: border-box;
+  margin-left: 80px;
+  margin-right: auto;
+}
+.divisor-editorial {
+  height: 1px; /* línea fina */
+  background: rgba(255, 255, 255, 0.25); /* suave, acorde a tu paleta */
+  margin: 25px auto 35px auto; /* aire arriba y abajo */
+
+  border-radius: 2px;
+  width: 115%;
+}
+
+.divisor-editorial {
+  width: 115%;
+  height: 2px;
+  margin: 28px auto 38px auto;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-radius: 2px;
+}

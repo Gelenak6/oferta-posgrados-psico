@@ -1,0 +1,287 @@
+body {
+  background-color: #135392;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* CONTENEDOR ANGOSTO DEL CHECKLIST */ #lista-programas {
+  width: 580px;
+  max-width: 90%;
+  margin: 0 auto;
+} /*funciona*/
+
+/* ÍTEM COMPACTO */
+#lista-programas .programa-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 6px 0;
+  border-bottom: 1px solid #e5e5e5;
+} /*funciona*/
+
+/* BLOQUE DE TEXTO EN 3 LÍNEAS * /
+#lista-programas .programa-info {
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.1;
+  max-width: 85%;
+}*/
+
+/* LÍNEA 1: PROGRAMA + SIGLA*/
+#lista-programas .linea1 {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+  color: #00e1ff;
+} /*funciona*/
+
+#lista-programas .linea1 {
+  display: flex;
+  align-items: center; /* ⭐ centra verticalmente nombre + sigla */
+  gap: 6px; /* espacio entre nombre y sigla */
+}
+
+#lista-programas .sigla {
+  font-size: 0.8rem;
+  line-height: 1; /* evita que la sigla “crezca” verticalmente */
+  font-weight: 400;
+}
+
+/* LÍNEA 2 */
+#lista-programas .linea2 {
+  font-size: 0.85rem;
+  color: white;
+  margin-bottom: 1px; /* aumentá a 2px si querés un poquito más */
+} /*funciona*/
+
+/* LÍNEA 3 */
+#lista-programas .linea3 {
+  font-size: 0.85rem;
+  color: white;
+} /*funciona*/
+
+#bloque-comparacion {
+  margin-top: 20px;
+  display: block;
+  width: 100%;
+  position: relative;
+}
+#lista-programas {
+  display: block;
+  width: 580px;
+  max-width: 90%;
+  margin: 0 auto;
+  position: relative;
+}
+
+#lista-programas .linea2 {
+  margin-bottom: 4px; /* probá 4px, 6px o 8px según tu ojo editorial */
+}
+#lista-programas .linea1 {
+  margin-bottom: 4px; /* probá 4px, 6px o 8px según tu ojo */
+}
+/* Contenedor que iguala el ancho del checklist */
+.contenedor-checklist {
+  width: 700px;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.barra-superior {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1000;
+  padding: 8px 0;
+  padding-top: 0;
+  margin-top: 0;
+  overflow: visible;
+  position: static;
+  background: transparent; /* opcional, si querés que sea visualmente transparente */
+  margin-bottom: 20px;
+}
+
+.acciones-listado {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.acciones-derecha {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Contenedor exclusivo para el botón Volver */
+.zona-volver {
+  margin-top: 24px; /* separación del borde superior */
+  margin-bottom: 16px; /* separación del checklist */
+  color: #f7e8fe;
+}
+
+/* Botón Volver */
+.boton-volver {
+  display: inline-block; /* evita colapso de márgenes */
+  color: #f7e8fe;
+  background: #003366;
+  padding: 6px;
+  border: 1px solid #f7e8fe;
+  border-radius: 3px;
+}
+
+.boton-volver {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  display: inline-block; /* 🔥 evita el colapso del margen */
+}
+
+#lista-programas {
+  width: 700px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.guion {
+  color: white; /* o el color que prefieras */
+}
+
+.sigla {
+  background: white;
+  color: #135392; /* azul institucional */
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  color: black;
+  line-height: 1;
+}
+#contador-seleccion {
+  color: #00e1ff; /* elegí el color que quieras */
+  font-weight: 600; /* opcional: lo hace más visible */
+}
+.boton-limpiar {
+  background: #003366;
+  color: #ffffff;
+  border: 1px solid white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.boton-comparar {
+  background: #003366;
+  color: #ffffff;
+  border: 1px solid white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+/* Ocultar flotante */
+.flotante-oculto {
+  display: none !important;
+}
+
+/* === FLOTANTE: CONTENEDOR PRINCIPAL === */
+#flotante-comparacion {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px;
+  max-width: 90vw;
+
+  /* ALTURA AJUSTADA */
+  min-height: 300px; /* ← altura mínima para que nunca quede chiquito */
+  max-height: 90vh; /* ← altura máxima para aprovechar pantalla */
+
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  overflow: hidden; /* el scroll va en el contenido */
+  z-index: 9999;
+}
+
+/* === FLOTANTE: HEADER (drag & drop) === */
+#flotante-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+  cursor: move;
+}
+
+/* === FLOTANTE: BOTÓN CERRAR === */
+#flotante-cerrar {
+  font-size: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* === FLOTANTE: CONTENIDO (scroll horizontal y vertical) === */
+#flotante-contenido {
+  padding: 12px;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-width: 100%;
+  position: relative;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* Indicador suave de scroll horizontal */
+#flotante-contenido::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.15), transparent);
+}
+
+/* === TABLA DENTRO DEL FLOTANTE === */
+#flotante-contenido table {
+  width: max-content; /* usa el ancho real de todas las columnas */
+  border-collapse: collapse;
+}
+
+#flotante-contenido table th,
+#flotante-contenido table td {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+#flotante-acciones button {
+  margin-right: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+#mensaje-comparador {
+  position: fixed;
+  top: 5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: #4a3aff;
+  border: 1px solid #e0c97f;
+  padding: 16px 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  z-index: 9998;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: 420px;
+  text-align: center;
+}
+.oculto {
+  display: none !important;
+}

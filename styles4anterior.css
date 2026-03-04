@@ -1,0 +1,1205 @@
+/* ===========================
+   BASE
+=========================== */
+body {
+  background: #135392;
+  font-family: "Inter", "Roboto", "Arial", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   WRAPPER GENERAL
+=========================== */
+/*.catalogo-wrapper {
+  display: flex;
+  flex-direction: row; /* ← ESTE ES EL CAMBIO * /
+  gap: 40px;
+  margin: 0 !important;
+  padding: 0 24px !important;
+  box-sizing: border-box;
+}*/
+
+/*.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}*/
+
+/* ===========================
+   SIDEBAR (PANEL AZUL)
+=========================== 
+.sidebar {
+  background: #135392;
+  width: 100%;
+  max-width: 720px; /* ancho editorial original * /
+  padding: 26px 28px;
+  margin: 0 auto 40px auto;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  border-top: 2px solid #c7d8ff;
+  border-bottom: 2px solid #c7d8ff;
+  border-radius: 12px;
+  margin-top: 50px;
+}*/
+
+/*.sidebar .titulo-linea {
+  font-size: 1.8rem; /* más grande * /
+  text-align: center; /* centrado * /
+  color: #c7d8ff; /* lavanda * /
+  font-weight: 600; /* presencia editorial * /
+  margin-bottom: 14px; /* respiración * /
+}*/
+
+/*.sidebar-inner {
+  width: 100%;
+  max-width: 520px; /* ancho original del bloque interno * /
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}*/
+
+/* SELECTS - FILTROS-CONTENEDOR
+.filtros-contenedor {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}*/
+/*SELECT INSTITUCION*/
+/*.filtros-contenedor label {
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+}*/
+/*SELECT TIPO TITULO*/
+/*.filtros-contenedor select {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #f7e8fe;
+  background: white;
+  box-sizing: border-box;
+}*/
+
+/* RESULTADOS */
+#resultados,
+#tablaProgramas {
+  width: 100%;
+}
+
+/* Contenedor editorial para fichitas y FS (Programs-container)*/
+.programs-container,
+.program-item {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* 1) El contenedor que encierra la FS * /
+#resultados > div.program-item.ocultar-fichita {
+  max-width: 1100px !important; /* ANTES estaba limitado a ~720px * /
+  width: 100% !important;
+  margin: 0 auto !important;
+  display: block !important;
+}*/
+
+/* 2) Asegurar que la FS use ese ancho * /
+#resultados > div.program-item.ocultar-fichita .ficha-secundaria {
+  max-width: 100% !important;
+  width: 100% !important;
+}*/
+/*OCULTA BORDE INFERIOR FICHITA*/
+#resultados > div.program-item.ocultar-fichita {
+  border-bottom-color: #135392 !important;
+}
+
+#resultados-programas {
+  display: flex;
+  flex-direction: column; /* esto mueve Cant de programas publicados en Fichita*/
+}
+
+#resultados-programas {
+  grid-column: 1 / -1;
+}
+
+/* ===========================
+   LISTA DE PROGRAMAS
+=========================== */
+/*.programs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}*/
+
+/* ===========================
+   FICHITA (TARJETA PRIMARIA)
+=========================== */
+.program-item {
+  width: 100%;
+  padding: 30px 16px;
+  padding-right: 90px;
+  background: transparent;
+  border-bottom: 2px solid #f7e8fe;
+  border-radius: 4px;
+  position: relative;
+  box-sizing: border-box;
+  padding-bottom: 0;
+}
+
+/*.ficha-titulo {
+  color: #f7e8fe;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}*/
+
+.program-item .item {
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* BOTÓN */
+.btnFichaSecundaria {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  font-weight: 600;
+  color: #f7e8fe;
+  background-color: #6699ff;
+  border: 1px solid #f7e8fe;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btnFichaSecundaria:hover {
+  background: rgba(247, 232, 254, 0.1);
+}
+
+/* ===========================
+   OCULTAR FICHITA AL ABRIR FS
+=========================== * /
+.program-item.ocultar-fichita > .ficha-titulo,
+.program-item.ocultar-fichita > .item,
+.program-item.ocultar-fichita > .item-btn {
+  display: none;
+}*/
+
+/* ===========================
+   HUECO DONDE ABRE LA FS
+=========================== * /
+.ficha-container {
+  padding-top: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px; /* ← ESTA ES LA CLAVE * /
+  margin: 16px auto; /* ← centra la FS * /
+  padding-left: 20px; /* opcional, aire lateral * /
+  padding-right: 20px;
+}*/
+
+/*.program-item.ocultar-fichita > .ficha-container {
+  display: block;
+}*/
+
+/* ===========================
+   FICHA SECUNDARIA
+=========================== */
+/*.ficha-secundaria {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}*/
+
+.ficha-secundaria.fade-out {
+  opacity: 0;
+}
+
+.encabezado-der {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.sello-universidad {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* CUERPO 
+
+.col-izq {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.col-der {
+  display: flex;
+}*/
+
+.bloque-inicio {
+  border: 1.5px solid blue;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 700px) {
+  .ficha-cuerpo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   CUERPO DE LA FS
+============================================================ 
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* columnas más anchas * /
+  gap: 28px;
+  margin-top: 24px;
+}*/
+
+/* COLUMNAS 
+.col-izq,
+.col-der {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}*/
+
+/* BLOQUE DE INSCRIPCIÓN DESTACADO *
+.bloque-inscripcion {
+  background: #fff7e6;
+  border: 1px solid #ffcc80;
+}*/
+
+/*.bloque-inscripcion::before {
+  content: "📝 Inscripción";
+  font-weight: 700;
+  color: #cc6600;
+  margin-bottom: 6px;
+  display: block;
+}*/
+
+/* CONTENEDOR DE AREA Y ORIENTACION (.item) */
+.item {
+  margin-bottom: 10px;
+  width: auto; /* Evitar que los items internos bloqueen el ancho */
+  min-width: 0; /* Evitar que los items internos bloqueen el ancho */
+  column-gap: 12px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 700px) {
+  .ficha-secundaria {
+    padding: 20px;
+  }
+
+  /* .ficha-cuerpo {
+    grid-template-columns: 1fr;
+  }*/
+
+  .item {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===========================
+   AJUSTES EDITORIALES FS
+=========================== * /
+
+/* 1) Columnas más anchas * /
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(380px, 1fr) minmax(380px, 1fr);
+  gap: 32px;
+}*/
+
+/* ===========================
+   AJUSTES EDITORIALES FS
+=========================== */
+
+/* 1) Columnas más anchas 
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(380px, 1fr) minmax(380px, 1fr);
+  gap: 32px;
+}*/
+
+/* ============================================================
+   FICHA SECUNDARIA — DISEÑO ORIGINAL QUE TE GUSTÓ
+   Estilo: institucional moderno, limpio, fondo blanco
+============================================================ */
+
+/* CONTENEDOR GENERAL*/
+.ficha-secundaria {
+  /*width: 100%;
+  max-width: 900px; 
+  margin: 0 auto;*/
+  padding: 24px 32px;
+  background: #ffffff; /* fondo blanco */
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+/* ENCABEZADO 
+.encabezado {
+  grid-template-columns: 1fr auto;
+}*/
+
+/*.encabezado-izq .programa-nombre {
+  font-size: 16px; /* tamaño original, no gigante  /
+  font-weight: 700;
+  margin: 0;
+  color: #c7d8ff;
+}*/
+
+.sello-universidad {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* CUERPO 
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* columnas equilibradas* / 
+  gap: 24px;
+  margin-top: 24px;
+}*/
+
+/*.col-izq,
+.col-der {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}*/
+
+/* BLOQUES */ /* TARJETITAS , comentar este bloque sólo parece que modifica linea 250*/
+.bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #d4d8e8; /* gris azulado suave */
+  border-top: 3px solid #6a5acd; /* lavanda */
+  border-radius: 4px;
+  padding: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* micro-sombra */
+  min-width: 0; /* ← clave para que no se ensanche */
+  flex: 1 1 auto;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+/* BLOQUE INSCRIPCIÓN */
+.bloque-inscripcion {
+  background: #fff7e6;
+  border: 1px solid #ffcc80;
+}
+
+.bloque-inscripcion::before {
+  content: "📝 Inscripción";
+  font-weight: 700;
+  color: #cc6600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.valor {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* FUNDAMENTACIÓN */
+.fundamentacion {
+  line-height: 1.55;
+  text-align: justify;
+  width: 100%;
+  background: #f8f4ff; /* si querés mantener el lavanda suave */
+  padding: 10px;
+  border-radius: 4px;
+  max-width: 800px; /* ajustable */
+  margin: 0 auto; /* centra el bloque */
+  margin-bottom: 25px; /* ← sube la fundamentación y deja lugar para Datos actualizados */
+  /*font-size: 0.9rem;*/
+  font-weight: 600;
+  color: #333;
+}
+
+.datos-actualizados::before {
+  content: "📅";
+}
+
+/* ============================================================
+   AGRANDAR LA FS Y SUS COLUMNAS (sin cambiar el diseño)
+============================================================ */
+
+.ficha-secundaria {
+  margin: 0 auto;
+}
+
+/* 2) Agrandar las columnas internas 
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(460px, 1fr) minmax(460px, 1fr);
+  gap: 32px;
+}*/
+
+/* ============================================================
+   AJUSTE FINO DE LAS COLUMNAS INTERNAS DE LA FS
+============================================================ */
+
+/*.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: 0.8fr 0.9fr; /* izquierda más chica, derecha más grande * /
+  gap: 32px;
+}*/
+/*.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 32px;
+}*/
+
+/*.ficha-cuerpo {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 32px;
+}*/
+
+/* Columna izquierda: fija, angosta, no domina * /
+.col-izq {
+  flex: 0 0 180px; /* o 160px si querés más angosta * /
+}
+
+/* Columna derecha: crece según su contenido, NO según la izquierda * /
+.col-der {
+  flex: 1 1 auto;
+  min-width: 0; /* clave para que el texto no desborde * /
+}*/
+/*.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+  align-items: stretch; /* LA CLAVE * /
+}*/
+
+/* La izquierda define la altura total 
+.col-izq {
+  display: flex;
+  flex-direction: column;
+}*/
+
+/* La derecha se estira para igualar la altura de la izquierda * /
+.col-der {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* FUNDAMENTACIÓN ARRIBA + DATOS ABAJO * /
+}*/
+/* ============================================
+   1) ACHICAR INTERLINEADO DE LOS BLOQUES IZQUIERDOS
+   ============================================ * /
+
+/* Reduce la altura vertical de cada bloque * /
+.col-izq .bloque .label,
+.col-izq .bloque .valor {
+  line-height: 1.15; /* compacta el texto verticalmente * /
+  margin-bottom: 2px; /* menos aire entre líneas * /
+}
+
+/* Si los labels están dentro de <p> o <div> * /
+.col-izq .bloque p {
+  margin: 0 0 4px 0; /* menos espacio entre párrafos * /
+}*/
+
+/* ============================================
+   2) FUNDAMENTACIÓN: QUE SE ESTIRE Y SE ACOMODE
+   ============================================ * /
+
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+  align-items: stretch; /* LA CLAVE: iguala alturas * /
+}*/
+
+/*.col-der {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* fundamentación arriba + datos abajo * /
+  height: 100%; /* se estira hasta la altura de la izq * /
+}*/
+/* ============================================
+   1) ACHICAR INTERLINEADO DE LOS BLOQUES IZQUIERDOS
+   ============================================ * /
+
+/* Compacta verticalmente los labels y valores * /
+.col-izq .bloque .label,
+.col-izq .bloque .valor {
+  line-height: 1.15; /* interlineado más compacto * /
+  margin-bottom: 2px; /* menos aire entre líneas * /
+}
+
+/* Si los labels están dentro de <p> o <div> * /
+.col-izq .bloque p {
+  margin: 0 0 4px 0; /* reduce espacio entre párrafos * /
+}*/
+
+/* ============================================
+   2) FUNDAMENTACIÓN: QUE SE ESTIRE Y SE ACOMODE
+   ============================================ * /
+
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+  align-items: stretch; /* iguala alturas entre izq y der * /
+}*/
+
+.col-der {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* fundamentación arriba + datos abajo */
+  height: 100%; /* se estira hasta la altura de la izq */
+}
+/* ============================================
+   1) ACHICAR SOLO EL INTERLINEADO VERTICAL
+      DE LOS BLOQUES DE LA COLUMNA IZQUIERDA
+   ============================================ * /
+
+/* Compacta verticalmente el texto sin tocar ancho * /
+.col-izq .bloque .label,
+.col-izq .bloque .valor {
+  line-height: 1.1; /* interlineado más compacto * /
+}
+
+/* Si hay párrafos dentro del bloque, compactarlos también * /
+.col-izq .bloque p {
+  margin: 0; /* elimina aire vertical extra * /
+  line-height: 1.1;
+}*/
+
+/* ============================================
+   2) FUNDAMENTACIÓN: QUE SE ESTIRE Y SE ACOMODE
+   ============================================ * /
+
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+  align-items: stretch; /* iguala alturas entre izq y der * /
+}*/
+
+.col-der {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* fundamentación arriba + datos abajo */
+  height: 100%; /* se estira hasta la altura de la izq */
+}
+/* ============================================
+   1) ACHICAR SOLO EL INTERLINEADO VERTICAL
+      DE LOS BLOQUES DE LA COLUMNA IZQUIERDA
+   ============================================ * /
+
+/* Compacta verticalmente el texto sin tocar ancho * /
+.col-izq .bloque .label,
+.col-izq .bloque .valor {
+  line-height: 1.1; /* interlineado más compacto * /
+}
+
+/* Si hay párrafos dentro del bloque, compactarlos también * /
+.col-izq .bloque p {
+  margin: 0; /* elimina aire vertical extra * /
+  line-height: 1.1;
+}*/
+
+/* ============================================
+   2) FUNDAMENTACIÓN: QUE SE ESTIRE Y SE ACOMODE
+   ============================================ * /
+
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+  align-items: stretch; /* iguala alturas entre izq y der * /
+}*/
+
+.col-der {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* fundamentación arriba + datos abajo */
+  height: 100%; /* se estira hasta la altura de la izq */
+}
+
+/*.ficha-cuerpo {
+  grid-template-columns: 50px 1fr !important;
+  background: rgba(255, 0, 0, 0.1);
+}*/
+/*.col-izq {
+  background: rgba(0, 255, 0, 0.2);
+}*/
+
+/* Permitir que las columnas puedan achicarse * /
+.col-izq,
+.col-der {
+  min-width: 0;
+}*/
+
+/*Evitar que los bloques internos se estiren */
+.bloque {
+  width: auto;
+  /*min-width: 0;*/
+}
+
+/* Ajuste real del grid * /
+.ficha-cuerpo {
+  grid-template-columns: 140px 1fr !important;
+}*/
+
+/*.ficha-cuerpo > * {
+  outline: 3px solid magenta;
+}*/
+/*.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}*/
+
+/*.col-izq,
+.col-der {
+  min-width: 0;
+}*/
+
+/* LABELS EDITORIALES */
+.label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/*.encabezado {
+  gap: 8px;
+}*/
+/*.encabezado {
+  margin-bottom: 10px;
+}*/
+
+.encabezado h1,
+.encabezado h2 {
+  margin: 0;
+  padding-left: 8px; /* separa del margen izquierdo */
+  line-height: 1.15;
+  background-color: #0f4678;
+}
+.boton-cerrar {
+  display: block;
+  width: 100%; /* mismo ancho que la fundamentación */
+  max-width: 800px; /* si tu fundamentación usa 800px */
+  margin: 16px auto 0; /* centrado, con aire arriba */
+
+  background: #135392; /* azul que pediste */
+  color: #c7d8ff; /* lila lavanda */
+  font-weight: 700; /* bold */
+  text-align: center;
+
+  padding: 10px 0; /* altura del botón */
+  border: none;
+  border-radius: 3px; /* tu radius */
+  cursor: pointer;
+}
+.cerrarFicha {
+  display: block;
+  width: 100%;
+  max-width: 800px; /* ajustalo si tu fundamentación usa otro ancho */
+  margin: 16px auto 0;
+
+  background: #135392; /* azul */
+  color: #b19cd9; /* lila */
+  font-weight: 700; /* bold */
+  text-align: center;
+
+  padding: 10px 0;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* HOVER */
+.cerrarFicha:hover {
+  background: #0f4678; /* un toque más oscuro, elegante */
+  color: #d6c7f3; /* lila un poquito más claro */
+}
+
+.datosActualizados .label {
+  font-weight: 600;
+}
+.datosActualizados .valor {
+  font-weight: 400;
+}
+.datos-actualizados {
+  color: #004999;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.5rem; /* más chico y editorial */
+  font-weight: 600;
+  padding-left: 8px; /* mismo aire que el título */
+  margin-bottom: 12px;
+  margin-top: 4px; /* pegado a la fundamentación */
+  align-self: center;
+  justify-self: center; /* centra horizontalmente dentro de la celda del grid */
+  text-align: center; /* centra el contenido interno */
+  width: 100%; /* asegura que ocupe toda la celda */
+}
+
+/* 2) Ícono editorial */
+.datos-actualizados::before {
+  content: "📅 ";
+  margin-left: 300px;
+}
+
+.encabezado {
+  background: #0f4678 !important; /* mismo color que el botón cerrar */
+  color: #ffffff; /* texto blanco para contraste */
+  padding: 8px 12px; /* altura compacta */
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* --- FICHITA: */
+.program-item .label {
+  color: #c7d8ff !important;
+}
+
+.program-item .valor {
+  color: #c7d8ff !important;
+}
+
+/* --- FICHA SECUNDARIA: restaurar colores originales --- */
+.ficha-secundaria .label {
+  color: #6a5acd !important; /* lavanda institucional */
+}
+
+.ficha-secundaria .valor {
+  color: #003366 !important; /* azul institucional */
+}
+*#resultados
+  > div.program-item.ocultar-fichita
+  .ficha-secundaria.ficha-cohorte {
+  width: 50% !important;
+  max-width: 50% !important;
+  margin-left: 280px; /* empuja hacia la derecha */
+}
+/* ============================
+   HEADER EDITORIAL
+   ============================ */
+.header-editorial {
+  max-width: 720px;
+  margin: 40px auto 0 auto;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.header-editorial h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #f7e8fe;
+}
+
+.header-editorial p {
+  font-size: 1.15rem;
+  color: #f7e8fe;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ============================
+   LAYOUT GENERAL
+   ============================ */
+.catalogo-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  max-width: 900px; /*si lo agrando modifica el contenedor de cant de programas*/
+  margin: 0 auto;
+}
+
+/* Eliminamos cualquier rastro del viejo sidebar 
+.sidebar,
+.sidebar-inner,
+.filtros-contenedor {
+  display: none !important;
+}*/
+
+/* ============================
+   MAIN CONTENT
+   ============================ 
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}*/
+.header-editorial {
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+#buscador-amplio {
+  margin-top: 20px;
+}
+
+/* CONTENEDOR GENERAL DEL BUSCADOR */
+.buscador-amplio {
+  background: #f7f9fc;
+  border: 1px solid #e1e6ef;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px auto;
+  max-width: 900px;
+  box-sizing: border-box;
+}
+
+/* ESTILO DE LOS SELECTS 
+.buscador-amplio select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5dce7;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 1rem;
+  color: #0f2f57;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+  appearance: none;*/
+
+/* Flechita editorial * /
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230f2f57' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}*/
+
+/* FOCUS ACCESIBLE * /
+.buscador-amplio select:focus {
+  border-color: #0f2f57;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(15, 47, 87, 0.15);
+}*/
+
+/* INPUT LIBRE (palabras clave) * /
+.buscador-amplio input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5dce7;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 1rem;
+  color: #0f2f57;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.buscador-amplio input[type="text"]:focus {
+  border-color: #0f2f57;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(15, 47, 87, 0.15);
+}*/
+
+/* CONTENEDOR GENERAL */
+.buscador-amplio {
+  background: #f7f9fc;
+  border: 1px solid #e1e6ef;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px auto;
+  max-width: 900px;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+}
+
+/* INPUT LIBRE (100%) */
+.buscador-amplio .input-palabras {
+  grid-column: 1 / 3;
+}
+
+.buscador-amplio input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5dce7;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 1rem;
+  color: #0f2f57;
+  box-sizing: border-box;
+}
+
+.buscador-amplio input[type="text"]:focus {
+  border-color: #0f2f57;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(15, 47, 87, 0.15);
+}
+
+/* SELECTS */
+.buscador-amplio select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5dce7;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 1rem;
+  color: #0f2f57;
+  box-sizing: border-box;
+  appearance: none;
+
+  /* Flechita editorial */
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230f2f57' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.buscador-amplio select:focus {
+  border-color: #0f2f57;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(15, 47, 87, 0.15);
+}
+
+/* BOTÓN LIMPIAR */
+.buscador-amplio .limpiar-filtros {
+  padding: 12px 14px;
+  background: #0f2f57;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .buscador-amplio {
+    grid-template-columns: 1fr;
+  }
+
+  .buscador-amplio .input-palabras {
+    grid-column: 1 / 2;
+  }
+}
+.email-copiable {
+  color: #0056b3; /* azul link */
+  text-decoration: underline;
+  cursor: pointer; /* mano al pasar */
+}
+
+.email-copiable:hover {
+  opacity: 0.8; /* efecto hover */
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #d6c7f3;
+  color: rgb(125, 11, 218);
+  padding: 10px 20px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  font-size: 14px;
+}
+
+.toast.show {
+  opacity: 1;
+}
+.ocultar-fichita {
+  border-bottom-color: #135392 !important; /* o #fff según el fondo */
+}
+.aviso-completitud {
+  display: inline-block;
+  background: #003366;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.footer-legal {
+  margin-top: 50px;
+  padding: 30px 0;
+  font-size: 0.7rem;
+  opacity: 0.8;
+  text-align: center;
+  line-height: 1.5;
+  border-top: 1px solid #ddd;
+}
+
+.footer-legal p {
+  margin: 6px 0;
+}
+
+.footer-nav {
+  margin-top: 12px;
+}
+
+.footer-nav a {
+  margin: 0 10px;
+  text-decoration: underline;
+  color: inherit;
+  font-weight: 500;
+}
+/* --- ESTILOS PARA PÁGINAS LEGALES --- */
+
+main.pagina-legal {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 0 20px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+main.pagina-legal h2 {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #c7d8ff;
+}
+
+main.pagina-legal p {
+  margin-bottom: 18px;
+  color: #fdebeb;
+}
+
+/* Opcional: separador suave arriba */
+.pagina-legal {
+  border-top: 1px solid #eee;
+  padding-top: 40px;
+}
+/* Jerarquía tipográfica para páginas legales */
+
+main.pagina-legal h2,
+main.pagina-legal h3 {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  color: #c7d8ff;
+}
+
+/* Tamaños específicos */
+
+main.pagina-legal h2 {
+  font-size: 1.3rem;
+}
+
+main.pagina-legal h3 {
+  font-size: 1rem;
+}
+#ficha-detalle {
+  width: 1180px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* Compactar bloques de la Ficha Secundaria */
+.bloque {
+  font-size: 14px;
+  line-height: 1.25;
+  padding: 8px 10px;
+  gap: 4px;
+}
+
+.bloque .item {
+  margin-bottom: 2px;
+}
+/* ===========================
+   CONTENEDOR DE LA FS
+=========================== */
+
+.ficha-container {
+  width: 100%;
+  max-width: 1100px; /* ancho editorial */
+  margin: 16px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   FICHA SECUNDARIA — CAJA (CORRECTO)
+=========================== */
+
+.ficha-secundaria {
+  padding: 24px 32px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+/* ===========================
+   ENCABEZADO FS (CORRECTO)
+=========================== */
+
+.encabezado {
+  background: #0f4678;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.encabezado-izq .programa-nombre {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  color: #c7d8ff;
+}
+
+.sello-universidad {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+/* ===========================
+   BLOQUES HORIZONTALES (CORRECTO)
+=========================== */
+
+.bloques-horizontal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
